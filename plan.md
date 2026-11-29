@@ -1,7 +1,7 @@
 # Integrationsplan
 
-Das Repository verwendet weiterhin das technische Prinzip einer begehbaren Three.js-Szene mit Canvas-Renderer, Tastatur- und Touchsteuerung. Inhaltlich zeigt die Halle jetzt ausschließlich die Ermittlungsakte 80/44-AF: fünf gerenderte Aktenblätter liegen auf einem Tisch, daneben steht ein schematisches, aufrechtes Skelett.
+Das Repository verwendet eine begehbare Three.js-Szene mit Canvas-Renderer, Tastatur- und Touchsteuerung. Inhaltlich zeigt die Halle die Ermittlungsakte 80/44-AF an einer einzelnen Tischstation sowie ein aufrecht stehendes schematisches Skelett.
 
-Die fünf Seiten werden vor dem Eintritt vorgeladen. In der Nähe des Tisches blendet die Szene die Vor-/Zurück-Steuerung ein; die aktuelle Seite wird auf dem Aktenstand angezeigt. Die PDF bleibt zusätzlich als lokale Quelle erhalten. Die Darstellung wird als schulische Rekonstruktion beziehungsweise Aufbereitung gekennzeichnet und nicht als Archivoriginal ausgegeben.
+Die geschlossene Akte ist ein echtes prozedurales 3D-Buch aus Deckel, Papierblock und Buchkante. In Tisch-Nähe wird sie per Three.js-Raycaster angeklickt. Der Klick öffnet einen getrennten Lesemodus: Die Lauf- und Umschau-Steuerung pausiert, die Kamera fährt weich frontal an den Tisch, und zwei sichtbare Seitenhälften animieren das Umblättern um den Buchrücken. Die fünf vorgerenderten Aktenseiten werden vor dem Eintritt geladen; eigene Inhalte können über das `pages`-Array eingesetzt werden.
 
-Die frühere Tagebuch-/Transportlisten-/Reliefkarten-Szene, ihre Zeitleiste und die nicht mehr benötigten alten Assets sind entfernt. Das ursprüngliche Repository `museum-der-triebev2` bleibt unverändert.
+Die UI enthält Zurück, Weiter, Seitenanzeige und Buch schließen. Beim Schließen werden die Buchobjekte zurückgetauscht und die Kamera fährt weich zur gespeicherten Museumsposition zurück. Three.js bleibt bei Version 0.128.0; zusätzliche Bibliotheken werden nicht verwendet. Das ursprüngliche Repository `museum-der-triebev2` bleibt unverändert.
