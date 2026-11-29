@@ -1,7 +1,7 @@
 # Integrationsplan
 
-Das neue Repository verwendet nur das technische Prinzip der begehbaren Three.js-Szene: Canvas-Renderer, Raumnavigation, Tastatur- und Touchsteuerung. Die inhaltliche Welt wurde vollständig getrennt neu aufgebaut. Freud-/Triebe-Texte, alte Skulpturen, das vereinte Psyche-Modell und das zugehörige GLB werden nicht geladen und nicht angezeigt.
+Das Repository verwendet weiterhin das technische Prinzip einer begehbaren Three.js-Szene mit Canvas-Renderer, Tastatur- und Touchsteuerung. Inhaltlich zeigt die Halle jetzt ausschließlich die Ermittlungsakte 80/44-AF: fünf gerenderte Aktenblätter liegen auf einem Tisch, daneben steht ein schematisches, aufrechtes Skelett.
 
-Die Quellenkammer bietet vier Räume. Sie erklärt Manuskriptfassungen, Auffinden und Veröffentlichung des Tagebuchs, zeigt die echte Transportlistenabbildung mit separatem Zoom, vergleicht Selbstzeugnis und Verwaltungsquelle und zeichnet die belegten Überlieferungswege bis in die Gegenwart nach. Nicht belegte Zwischenstationen der Listenüberlieferung werden nicht ergänzt, sondern als offene Lücke markiert.
+Die fünf Seiten werden vor dem Eintritt vorgeladen. In der Nähe des Tisches blendet die Szene die Vor-/Zurück-Steuerung ein; die aktuelle Seite wird auf dem Aktenstand angezeigt. Die PDF bleibt zusätzlich als lokale Quelle erhalten. Die Darstellung wird als schulische Rekonstruktion beziehungsweise Aufbereitung gekennzeichnet und nicht als Archivoriginal ausgegeben.
 
-Die neue Archivarchitektur enthält drei kleine prozedurale Three.js-Modelle: ein rot eingebundenes Tagebuchmodell, eine Archivbox und eine gläserne Dokumentvitrine. Sie sind im Code als didaktische Objektmodelle markiert und nicht als historische Originale ausgegeben. Das ursprüngliche Repository `museum-der-triebev2` wird nicht verändert.
+Die frühere Tagebuch-/Transportlisten-/Reliefkarten-Szene, ihre Zeitleiste und die nicht mehr benötigten alten Assets sind entfernt. Das ursprüngliche Repository `museum-der-triebev2` bleibt unverändert.

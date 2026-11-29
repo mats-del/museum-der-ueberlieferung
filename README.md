@@ -1,12 +1,10 @@
 # Museum der Überlieferung
 
-Dieses Repository enthält ein eigenständiges begehbares Three.js-Museum zu Anne Franks Tagebuch und der Deportationsliste Westerbork–Auschwitz vom 3. September 1944. Das getrennte Repository `museum-der-triebev2` bleibt das Museum der Triebe/Liebe; seine inhaltlichen Skulpturen und Texte werden hier nicht verwendet.
+Dieses eigenständige Repository enthält einen begehbaren Three.js-Quellenraum zur **Ermittlungsakte 80/44-AF · Anne Frank**. Die Ausstellung besteht bewusst nur aus einem Tisch mit der fünfseitigen Akte und einem aufrecht stehenden, schematischen Skelett als Hinweis auf die Grenzen historischer Quellen.
 
 ## Nutzung
 
-Die Seite ist eine statische Website. `index.html` enthält eine einzige offene, begehbare Museumshalle ohne externe Inhalts-Buttons. Die schematische Wegkarte mit dem Tagebuchweg steht als zentrales Exponat in der Mitte; Tagebuch und Transportlistenobjekt flankieren sie an den Seiten. Eine geprüfte Wandzeitleiste erläutert die Überlieferung des Tagebuchs; die Originalabbildung der Transportliste liegt unter `assets/lijst03094407.jpg` und bleibt unverändert.
-
-Die Szene verwendet keine Freud-/Triebe-Skulpturen und kein altes GLB-Modell. Stattdessen stehen drei hochwertige GLB-Modelle in der Szene: ein Tagebuchmodell, eine schematische Reliefkarte und eine Transportlisten-Vitrine. Sie sind keine Reproduktionen historischer Originale. Die Wandtafeln machen Datum, Quellenstatus und offene Präzisierungen sichtbar.
+Die statische Website liegt in `index.html`. Die fünf aus der beigefügten PDF gerenderten Aktenblätter liegen unter `assets/akte/seite-1.png` bis `assets/akte/seite-5.png`; die PDF bleibt unter `assets/akte/Ermittlungsakte_80-44_AF.pdf` erhalten. Alle Seiten werden vor dem Eintritt vorgeladen. In der Nähe des Tisches erscheint die Steuerung zum Blättern.
 
 Zum lokalen Testen genügt beispielsweise:
 
@@ -14,8 +12,8 @@ Zum lokalen Testen genügt beispielsweise:
 python3 -m http.server 4173
 ```
 
-Danach `http://localhost:4173/` öffnen. Die externe Three.js-Bibliothek wird über CDN geladen.
+Danach `http://localhost:4173/` öffnen. Three.js wird über CDN geladen.
 
-## Quellen
+## Quellenhinweis
 
-Die Ausstellung verlinkt vorrangig auf das Anne Frank House Research Portal, das Nationaal Archief und UNESCO. Die nicht vollständig belegte Überlieferungsgeschichte des konkreten Transportlistenblatts wird im Interface ausdrücklich als offen markiert.
+Die Darstellung der Aktenblätter ist eine schulische Rekonstruktion beziehungsweise Aufbereitung und kein Archivoriginal. Die Seiten enthalten die jeweiligen Quellen- und Bestandsangaben der Ermittlungsakte. Das Skelett ist eine schematische Three.js-Darstellung und kein historisches Objekt.
