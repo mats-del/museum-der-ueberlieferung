@@ -1,10 +1,10 @@
 # Museum der Überlieferung
 
-Dieses eigenständige Repository enthält einen begehbaren Three.js-Quellenraum zur **Ermittlungsakte 80/44-AF · Anne Frank**. Die Ausstellung besteht bewusst nur aus einem Tisch mit der fünfseitigen Akte und einem aufrecht stehenden, schematischen Skelett als Hinweis auf die Grenzen historischer Quellen.
+Dieses eigenständige Repository enthält einen begehbaren Three.js-Quellenraum zur **Ermittlungsakte 80/44-AF · Anne Frank**. Die Ausstellung besteht bewusst nur aus einem Tisch mit einem aufgeschlagenen, blätterbaren Aktenbuch und einem aufrecht stehenden, schematischen Skelett als Hinweis auf die Grenzen historischer Quellen.
 
 ## Nutzung
 
-Die statische Website liegt in `index.html`. Die fünf aus der beigefügten PDF gerenderten Aktenblätter liegen unter `assets/akte/seite-1.png` bis `assets/akte/seite-5.png`; die PDF bleibt unter `assets/akte/Ermittlungsakte_80-44_AF.pdf` erhalten. Alle Seiten werden vor dem Eintritt vorgeladen. In der Nähe des Tisches erscheint die Steuerung zum Blättern.
+Die statische Website liegt in `index.html`. Die fünf aus der beigefügten PDF gerenderten Aktenblätter liegen unter `assets/akte/seite-1.png` bis `assets/akte/seite-5.png`; die PDF bleibt unter `assets/akte/Ermittlungsakte_80-44_AF.pdf` erhalten. Alle Seiten werden vor dem Eintritt vorgeladen. Erst wenn der Besucher zum Tisch geht, erscheint die Steuerung zum Blättern im aufgeschlagenen Buch.
 
 Zum lokalen Testen genügt beispielsweise:
 
