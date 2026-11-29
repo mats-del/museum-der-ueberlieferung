@@ -11,9 +11,8 @@
 - Das geöffnete Buch besitzt zwei Seitenhälften und animiert das Umblättern um den Buchrücken.
 - In Tisch-Nähe erscheint die Steuerung zum Blättern durch Blatt 1 bis 5 sowie zum Schließen des Buchs.
 - Beim Schließen fährt die Kamera weich zur ursprünglichen Position zurück und aktiviert die Museumssteuerung wieder.
-- Ein schematisches Skelett steht aufrecht neben dem Tisch und liegt nicht im Boden.
 - Der Eintritt bleibt bis zum vollständigen Laden der Aktenseiten gesperrt.
 
 ## Technische Hinweise
 
-Die Seite bleibt eine statische Einzeldatei mit CDN-Abhängigkeit für Three.js. Die Akten-PDF und die daraus gerenderten Seiten liegen unter `assets/akte/`. Das Skelett ist eine ausdrücklich schematische Three.js-Darstellung und kein historisches Objekt.
+Die Seite bleibt eine statische Einzeldatei mit CDN-Abhängigkeit für Three.js. Die Akten-PDF und die daraus gerenderten Seiten liegen unter `assets/akte/`.
