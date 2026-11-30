@@ -4,7 +4,7 @@
 
 - Die frühere Tagebuch-/Transportlisten-/Reliefkarten-Ausstellung ist vollständig aus der sichtbaren Szene entfernt.
 - Die frühere Zeitleiste und die nicht mehr benötigten alten 3D-/Bild-/Recherche-Assets sind entfernt.
-- Die Ermittlungsakte 80/44-AF liegt als fünfseitige Darstellung auf einem Tisch.
+- Die Fall Anne Frank liegt als fünfseitige Darstellung auf einem Tisch.
 - Die fünf Aktenseiten werden vor dem Eintritt vollständig vorgeladen.
 - Das geschlossene Buch ist als 3D-Objekt per Raycasting anklickbar.
 - Nach dem Anklicken fährt die Kamera weich in einen separaten Lesemodus; die normale Laufsteuerung ist dort deaktiviert.

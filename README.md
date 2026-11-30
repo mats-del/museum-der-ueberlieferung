@@ -1,6 +1,6 @@
-# Museum der Überlieferung
+# Fall Anne Frank
 
-Dieses eigenständige Repository enthält einen begehbaren Three.js-Quellenraum zur **Ermittlungsakte 80/44-AF · Anne Frank**. Die Ausstellung besteht bewusst nur aus einem Tisch mit einem aufgeschlagenen, blätterbaren Aktenbuch.
+Dieses eigenständige Repository enthält einen begehbaren Three.js-Quellenraum zur **Fall Anne Frank**. Die Ausstellung besteht bewusst nur aus einem Tisch mit einem aufgeschlagenen, blätterbaren Aktenbuch.
 
 ## Nutzung
 
