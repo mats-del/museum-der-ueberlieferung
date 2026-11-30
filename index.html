@@ -25,7 +25,7 @@ box(32,.2,42,dark,0,0,-9);box(32,6,.25,wall,0,3,-30);box(.25,6,42,wall,-16,3,-9)
 function label(text,x,y,z,w=6,h=.65){const cv=document.createElement('canvas');cv.width=1200;cv.height=180;const c=cv.getContext('2d');c.fillStyle='#0d0d10';c.fillRect(0,0,1200,180);c.strokeStyle='#b52b30';c.lineWidth=5;c.strokeRect(8,8,1184,164);c.fillStyle='#eee8dd';c.font='bold 52px Georgia';c.textAlign='center';c.fillText(text,600,110);const m=new T.Mesh(new T.PlaneGeometry(w,w*180/1200),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true}));return add(m,x,y,z)}
 label('FALL ANNE FRANK',0,5.15,-29.75,11,.8);
 // Tisch und Aktenstand
-const table=new T.Group();scene.add(table);box(7.4,.3,4.2,wood,0,1.05,-5,table);box(.35,2.1,.35,wood,-3.1,.05,-6.5,table);box(.35,2.1,.35,wood,3.1,.05,-6.5,table);box(.35,2.1,.35,wood,-3.1,.05,-3.5,table);box(.35,2.1,.35,wood,3.1,.05,-3.5,table);box(7.8,.12,4.6,metal,0,1.22,-5,table);label('FALL ANNE FRANK · QUELLENPRÜFUNG',0,3.55,-5.02,7.2,.55);
+const table=new T.Group();scene.add(table);box(7.4,.3,4.2,wood,0,1.05,-5,table);box(.35,2.1,.35,wood,-3.1,.05,-6.5,table);box(.35,2.1,.35,wood,3.1,.05,-6.5,table);box(.35,2.1,.35,wood,-3.1,.05,-3.5,table);box(.35,2.1,.35,wood,3.1,.05,-3.5,table);box(7.8,.12,4.6,metal,0,1.22,-5,table);label('FALL ANNE FRANK',0,3.55,-5.02,7.2,.55);
 // Kleines Präsentationspodest: Das Buch bleibt bewusst kompakt und dominiert nicht den Tisch.
 const podium=new T.Group();scene.add(podium);box(3.45,.18,2.35,wood,0,1.38,-5.15,podium);box(3.15,.12,2.05,metal,0,1.53,-5.15,podium);
 // Kleine Vitrine: Das geschlossene Buch ist im Raum bewusst kompakt, angehoben und nach vorn geneigt.
