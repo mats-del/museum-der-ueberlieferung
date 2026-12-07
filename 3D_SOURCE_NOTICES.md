@@ -9,3 +9,6 @@ Das Repository steht unter der MIT-Lizenz. Die bestehende Anwendung bleibt eine 
 Copyright (c) 2026 Kao-Kao04
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, subject to the conditions of the MIT License.
+## Rechercheboard
+
+`assets/recherche-board.jpg` ist eine Kopie des vom Nutzer bereitgestellten Bildes `IMG_0695.JPG`. Es wird als wiederverwendbares Wandbild in gerahmten Recherchetafeln eingesetzt; der visuelle Zustand soll bewusst wie eine laufende, noch nicht abgeschlossene Quellenaufbereitung wirken.
