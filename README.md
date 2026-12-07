@@ -4,7 +4,7 @@ Dieses eigenständige Repository enthält einen begehbaren Three.js-Quellenraum 
 
 ## Nutzung
 
-Die statische Website liegt in `index.html`. Die fünf aus der beigefügten PDF gerenderten Aktenblätter liegen unter `assets/akte/seite-1.png` bis `assets/akte/seite-5.png`; die PDF bleibt unter `assets/akte/Ermittlungsakte_80-44_AF.pdf` erhalten. Alle Seiten werden vor dem Eintritt vorgeladen. Erst wenn der Besucher zum Tisch geht und das geschlossene 3D-Buch anklickt, fährt die Kamera weich in den Lesemodus. Dort werden die beiden Seitenhälften animiert um den Buchrücken umgeblättert. Eigene Seiten können über das `pages`-Array in `index.html` eingesetzt werden.
+Die statische Website liegt in `index.html`. Die elf aus der beigefügten PDF gerenderten Aktenblätter liegen unter `assets/akte/seite-1.jpg` bis `assets/akte/seite-11.jpg`; die verwendete Buch-PDF liegt unter `assets/akte/Ermittlungsakte_Archivstil_final.pdf`. Alle Seiten werden vor dem Eintritt vorgeladen. Erst wenn der Besucher zum Tisch geht und das geschlossene 3D-Buch anklickt, fährt die Kamera weich in den Lesemodus. Dort werden die beiden Seitenhälften animiert um den Buchrücken umgeblättert. Eigene Seiten können über das `pages`-Array in `index.html` eingesetzt werden.
 
 Zum lokalen Testen genügt beispielsweise:
 
