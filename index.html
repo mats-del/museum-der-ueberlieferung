@@ -28,6 +28,9 @@ label('FALL ANNE FRANK',0,5.25,-26.75,9,.65);label('RECHERCHE IN ARBEIT',0,4.65,
 const boardFrame=new T.MeshStandardMaterial({color:0x2c211b,roughness:.86}),boardPin=new T.MeshStandardMaterial({color:0x6e5137,metalness:.45,roughness:.38});
 function addResearchBoard(texture,x,y,z,rotationY,w=5.6){const h=w*720/1280,g=new T.Group();g.position.set(x,y,z);g.rotation.y=rotationY;scene.add(g);const image=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map:texture,roughness:.9}));image.position.z=.035;g.add(image);box(w+.22,.12,.12,boardFrame,0,h/2+.12,0,g);box(w+.22,.12,.12,boardFrame,0,-h/2-.12,0,g);box(.12,h+.34,.12,boardFrame,-w/2-.05,0,0,g);box(.12,h+.34,.12,boardFrame,w/2+.05,0,0,g);sphere(.07,boardPin,-w*.38,h*.34,.1,g);sphere(.07,boardPin,w*.34,h*.34,.1,g);return g}
 new T.TextureLoader().load('assets/recherche-board.jpg',texture=>{texture.encoding=T.sRGBEncoding;addResearchBoard(texture,-4.5,3.15,-26.68,0,5.2);addResearchBoard(texture,4.5,3.15,-26.68,0,5.2);addResearchBoard(texture,-13.18,3.1,-18.5,Math.PI/2,5.1);addResearchBoard(texture,13.18,3.1,-18.5,-Math.PI/2,5.1)},undefined,()=>{});
+// Hinterer Kartenraum: offen über den bestehenden Eingangsrahmen erreichbar.
+const mapAnnex=new T.Group();scene.add(mapAnnex);box(27,.2,17,dark,0,.01,16.5,mapAnnex);box(.25,6,17,wall,-13.5,3,16.5,mapAnnex);box(.25,6,17,wall,13.5,3,16.5,mapAnnex);box(27,6,.25,wall,0,3,25,mapAnnex);box(27,.12,17,new T.MeshStandardMaterial({color:0x0e0e0c,roughness:1}),0,6.05,16.5,mapAnnex);box(26.5,.28,.16,galleryTrim,0,.28,24.72,mapAnnex);box(.16,.28,16,galleryTrim,-13.22,.28,16.5,mapAnnex);box(.16,.28,16,galleryTrim,13.22,.28,16.5,mapAnnex);for(const z of [12,20]){box(.22,5.25,.3,galleryTrim,-13.18,3,z,mapAnnex);box(.22,5.25,.3,galleryTrim,13.18,3,z,mapAnnex)}const annexWarm=new T.PointLight(0xd6a17d,2.2,18);annexWarm.position.set(0,4,17);mapAnnex.add(annexWarm);const annexWash=new T.SpotLight(0xdcc8aa,10,18,1.05,1,.9);annexWash.position.set(0,5.4,23);annexWash.target.position.set(0,1,19);mapAnnex.add(annexWash,annexWash.target);
+const mapWall=new T.Group();mapWall.position.set(0,3.25,24.78);mapWall.rotation.y=Math.PI;mapAnnex.add(mapWall);const mapPanel=box(11,5.8,.18,dark,0,0,0,mapWall);const mapFrame=new T.MeshStandardMaterial({color:0x59343a,roughness:.72,metalness:.08});box(11.35,.16,.14,mapFrame,0,3.02,.12,mapWall);box(11.35,.16,.14,mapFrame,0,-3.02,.12,mapWall);box(.16,6,.14,mapFrame,-5.6,0,.12,mapWall);box(.16,6,.14,mapFrame,5.6,0,.12,mapWall);const mapPickables=[mapPanel];const mapTitle=label('KARTE · TAGEBUCHWEG',0,6.42,24.72,8.8,.56);mapTitle.rotation.y=Math.PI;const mapBadge=label('WELTKARTE',0,3.7,24.66,6.3,.62);mapBadge.rotation.y=Math.PI;box(7,.05,.05,red,0,2.78,.16,mapWall);[-2.9,-1.45,0,1.45,2.9].forEach(x=>sphere(.09,red,x,2.78,.2,mapWall));const mapHint=label('ANTIPPEN / ANKLICKEN ZUM ÖFFNEN',0,.72,24.68,6.8,.4);mapHint.rotation.y=Math.PI;
 // Tisch und Aktenstand
 const table=new T.Group();scene.add(table);box(7.4,.3,4.2,wood,0,1.05,-5,table);box(.35,2.1,.35,wood,-3.1,.05,-6.5,table);box(.35,2.1,.35,wood,3.1,.05,-6.5,table);box(.35,2.1,.35,wood,-3.1,.05,-3.5,table);box(.35,2.1,.35,wood,3.1,.05,-3.5,table);box(7.8,.12,4.6,metal,0,1.22,-5,table);const tableLabel=label('FALL ANNE FRANK',0,3.55,-5.02,7.2,.55);
 // Kleines Präsentationspodest: Das Buch bleibt bewusst kompakt und dominiert nicht den Tisch.
@@ -39,7 +42,143 @@ const pages=Array.from({length:11},(_,i)=>`assets/akte/seite-${i+1}.jpg`),textur
 
 const museumAsset=new T.Group(),museumBookPivot=new T.Group(),museumBookPickables=[];let museumAssetReady=false;scene.add(museumAsset);const gltfLoader=new T.GLTFLoader();gltfLoader.load('assets/museum_tisch_vitrine_ermittlungsakte.glb',g=>{const model=g.scene;model.rotation.x=-Math.PI/2;model.scale.setScalar(.65);model.position.set(0,0,-5.15);museumAsset.add(model);const bookNodes=[];model.traverse(o=>{if(o.isMesh&&(/Dossier_|Cover_Border/.test(o.name))){museumBookPickables.push(o);bookNodes.push(o)}});museumBookPivot.position.set(0,0,.83);model.add(museumBookPivot);bookNodes.forEach(n=>museumBookPivot.attach(n));museumAssetReady=true;table.visible=false;podium.visible=false;vitrine.visible=false;closedBook.visible=false;tableLabel.visible=false;museumAsset.visible=true},undefined,()=>{museumAssetReady=false;museumAsset.visible=false});
 
+// Eingebundene Weltkarte aus Pasted_content_03.txt.
+window.Weltkarte=(()=>{
+// Erstausgaben je Sprache; Land = Ort der Ausgabe. Weitere einfach ergänzen (id = ISO-3166-Zahlencode).
+const DATA=[
+ {y:1947,id:'528',land:'Niederlande',text:'„Het Achterhuis“, Verlag Contact. Erschienen am 25. Juni 1947.'},
+ {y:1950,id:'250',land:'Frankreich',text:'„Le Journal d’Anne Frank“, Verlag Calmann-Lévy, März 1950. Übersetzt von Tylia Caren und Suzanne Lombard.'},
+ {y:1950,id:'276',land:'Deutschland',text:'„Das Tagebuch der Anne Frank“, Verlag Lambert Schneider, November 1950. Erste Auflage: 4600 Exemplare.'},
+ {y:1952,id:'826',land:'Großbritannien',text:'Englisch bei Vallentine Mitchell, übersetzt von Barbara Mooyaart-Doubleday. Erschienen am 30. April 1952.'},
+ {y:1952,id:'840',land:'USA',text:'„Anne Frank: The Diary of a Young Girl“, Verlag Doubleday.'},
+ {y:1952,id:'392',land:'Japan',text:'Japanisch unter dem Titel „Hikari honoka ni“, Verlag Bungei Shunju, Dezember 1952. Übersetzt von Kozo Kaito aus dem Englischen.'},
+ {y:1953,id:'376',land:'Israel',text:'Hebräisch in Jerusalem, übersetzt von Shmuel Schnitzer.'},
+ {y:1954,id:'380',land:'Italien',text:'Italienisch im Verlag Einaudi, übersetzt von Arrigo Vita, Vorwort von Natalia Ginzburg.'},
+ {y:1955,id:'724',land:'Spanien',text:'„Las habitaciones de atrás“, Verlag Garbo, Barcelona, April 1955. Übersetzt von María Isabel Iglesias.'},
+ {y:1957,id:'124',land:'Kanada',text:'Bis 1957 ist das Tagebuch auch hier erschienen.'},
+ {y:1957,id:'578',land:'Norwegen',text:'Bis 1957 ist das Tagebuch auch hier erschienen.'},
+ {y:1957,id:'208',land:'Dänemark',text:'Bis 1957 ist das Tagebuch auch hier erschienen.'},
+ {y:1957,id:'752',land:'Schweden',text:'Bis 1957 ist das Tagebuch auch hier erschienen.'},
+ {y:1957,id:'348',land:'Ungarn',text:'Bis 1957 ist das Tagebuch auch hier erschienen.'},
+ {y:1957,id:'246',land:'Finnland',text:'Bis 1957 ist das Tagebuch auch hier erschienen.'},
+ {y:1958,id:'376',land:'Israel',text:'Jiddisch in Tel Aviv: „Tagbukh fun a meydl“, übersetzt von Yehoshua HaShiloni.'},
+ {y:1961,id:'642',land:'Rumänien',text:'„Dos Togbukh fun Ana Frank“, jiddische Ausgabe aus Bukarest.'}
+];
+const EVENTS=[
+ [1942,'Anne bekommt zum 13. Geburtstag ihr Tagebuch und beginnt zu schreiben.',['528']],
+ [1944,'Die Versteckten werden verhaftet. Miep Gies bewahrt die Aufzeichnungen auf.',['528']],
+ [1947,'Erstveröffentlichung: Otto Frank bringt „Het Achterhuis“ heraus.',['528']],
+ [1950,'Erste Übersetzungen: Französisch und Deutsch.',['250','276']],
+ [1952,'Englische Ausgaben in Großbritannien und den USA, dazu Japanisch.',['826','840','392']],
+ [1953,'Das Tagebuch erscheint auf Hebräisch.',['376']],
+ [1954,'Italienische Ausgabe.',['380']],
+ [1955,'Spanische Ausgabe. In den USA kommt das Theaterstück auf die Bühne.',['724','840']],
+ [1957,'Bis 1957 ist das Tagebuch auch in Kanada, Norwegen, Dänemark, Schweden, Ungarn und Finnland erschienen.',['124','578','208','752','348','246']],
+ [1958,'Erste jiddische Ausgabe in Tel Aviv.',['376']],
+ [1959,'Die Geschichte wird in den USA verfilmt.',['840']],
+ [1960,'Das Anne Frank Haus in Amsterdam öffnet als Museum.',['528']],
+ [1961,'Eine jiddische Ausgabe erscheint in Bukarest.',['642']],
+ [1986,'Die kritische Ausgabe stellt die Fassungen nebeneinander.',['528']],
+ [1991,'Eine erweiterte Leseausgabe von Mirjam Pressler erscheint.',['756']],
+ [2001,'Die überarbeitete kritische Ausgabe enthält fünf zuvor fehlende Seiten.',['528']],
+ [2009,'Die UNESCO nimmt das Tagebuch ins Weltdokumentenerbe auf.',['528']],
+ [2018,'Zwei überklebte Seiten werden wieder lesbar gemacht.',['528']],
+ [2026,'Heute: Das Tagebuch ist in über 70 Sprachen erschienen.',[]]
+];
+const FIRST=EVENTS[0][0],LAST=EVENTS[EVENTS.length-1][0];
+const LIBS=['https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js','https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js'];
+const MAP='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json';
+let root,q,paths,path,zoom,year=FIRST,timer=null,ready=false,busy=false;
+
+function build(){
+ const css=document.createElement('style');
+ css.textContent=`#wk{position:fixed;inset:0;z-index:40;display:none;flex-direction:column;background:#0b0b0d;color:#eee8dd;font-family:Georgia,serif;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom)}
+#wk.on{display:flex}#wk header,#wk footer{display:flex;align-items:center;gap:12px;padding:10px 0}#wk header{justify-content:space-between}
+#wk b{font-size:34px;font-weight:400;color:#dba3a3}#wk button{border:1px solid #b52b30;background:#32191b;color:#fff;padding:10px 14px;font:14px Georgia,serif;cursor:pointer}
+#wk svg{flex:1;min-height:0;width:100%;touch-action:none}#wk path{fill:#242126;stroke:#0b0b0d;stroke-width:.5;vector-effect:non-scaling-stroke;transition:fill .5s}
+#wk path.has{fill:#8f2731;cursor:pointer}#wk path.new{fill:#e0565c}#wk input{flex:1;accent-color:#b52b30}
+#wk p{white-space:pre-line;max-height:28vh;overflow:auto;margin:0;min-height:3em;text-align:center;color:#c9c1b9;line-height:1.5}`;
+ document.head.appendChild(css);
+ root=document.createElement('div');root.id='wk';
+ root.setAttribute('role','dialog');root.setAttribute('aria-label','Weltkarte der Ausgaben');
+ root.innerHTML=`<header><span>Das Tagebuch geht um die Welt<br><b></b></span><button data-a="close">Schließen</button></header>
+<svg viewBox="0 0 960 500"><g></g></svg><p aria-live="polite">Karte wird geladen …</p>
+<footer><button data-a="play">▶ Abspielen</button><input type="range" min="0" max="${EVENTS.length-1}" value="0" aria-label="Station"></footer>`;
+ document.body.appendChild(root);
+ q=s=>root.querySelector(s);
+ q('[data-a=close]').onclick=close;
+ q('[data-a=play]').onclick=()=>ready?(timer?stop():play()):load();
+ q('input').oninput=e=>{stop();show(EVENTS[+e.target.value][0])};
+ // Eingaben nicht an die 3D-Steuerung weiterreichen
+ ['pointerdown','pointermove','mousedown','mousemove','touchstart','touchmove','wheel','click','keydown'].forEach(t=>root.addEventListener(t,e=>e.stopPropagation()));
+}
+
+const script=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.appendChild(s)});
+
+async function load(){
+ if(ready||busy)return;busy=true;q('p').textContent='Karte wird geladen …';
+ try{
+  if(!window.d3)await script(LIBS[0]);
+  if(!window.topojson)await script(LIBS[1]);
+  const res=await fetch(MAP);if(!res.ok)throw 0;
+  const world=await res.json();
+  const land=topojson.feature(world,world.objects.countries).features.filter(f=>f.id!=='010');
+  const projection=d3.geoNaturalEarth1().fitSize([960,500],{type:'FeatureCollection',features:land});path=d3.geoPath(projection);
+  const g=d3.select(q('g'));
+  paths=g.selectAll('path').data(land).join('path').attr('d',path).on('click',(e,f)=>info(f.id));
+  zoom=d3.zoom().scaleExtent([1,8]).translateExtent([[0,0],[960,500]]).on('zoom',e=>g.attr('transform',e.transform));
+  d3.select(q('svg')).call(zoom);
+  ready=true;show(year);
+  if(root.classList.contains('on'))play();
+ }catch(e){q('p').textContent='Die Karte konnte nicht geladen werden. Internet prüfen und auf „Abspielen“ tippen.'}
+ busy=false;
+}
+
+// Zoomt auf die Länder der Station; ohne Länder zurück zur Weltansicht.
+function focusOn(ids){
+ let t=d3.zoomIdentity;
+ const boxes=paths.data().filter(f=>ids.includes(f.id)).map(f=>{
+  // nur die größte Landfläche, damit Überseegebiete den Zoom nicht verziehen
+  const parts=f.geometry.type==='MultiPolygon'?f.geometry.coordinates.map(c=>({type:'Polygon',coordinates:c})):[f.geometry];
+  return path.bounds(parts.sort((a,b)=>path.area(b)-path.area(a))[0]);
+ });
+ if(boxes.length){
+  const x0=Math.min(...boxes.map(b=>b[0][0])),y0=Math.min(...boxes.map(b=>b[0][1])),x1=Math.max(...boxes.map(b=>b[1][0])),y1=Math.max(...boxes.map(b=>b[1][1]));
+  const k=Math.max(1,Math.min(5,.7/Math.max((x1-x0)/960,(y1-y0)/500)));
+  t=d3.zoomIdentity.translate(480,250).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2);
+ }
+ d3.select(q('svg')).transition().duration(900).call(zoom.transform,t);
+}
+function show(y){
+ const i=EVENTS.findIndex(e=>e[0]===y),[,text,ids]=EVENTS[i];
+ year=y;q('b').textContent=y;q('input').value=i;q('p').textContent=text;
+ if(!ready)return;
+ paths.classed('has',f=>DATA.some(d=>d.id===f.id&&d.y<=y)).classed('new',f=>ids.includes(f.id));
+ focusOn(ids);
+}
+function info(id){
+ const list=DATA.filter(d=>d.id===id&&d.y<=year);
+ if(list.length){stop();q('p').textContent=list[0].land+'\n'+list.map(d=>d.y+': '+d.text).join('\n')}
+}
+function stop(){clearTimeout(timer);timer=null;if(root)q('[data-a=play]').textContent='▶ Abspielen'}
+function play(){
+ if(year>=LAST)show(FIRST);
+ q('[data-a=play]').textContent='❚❚ Pause';
+ const next=()=>{show(EVENTS[EVENTS.findIndex(e=>e[0]===year)+1][0]);if(year>=LAST)stop();else timer=setTimeout(next,3500)};
+ timer=setTimeout(next,2500);
+}
+function open(){
+ if(!root)build();
+ if(document.pointerLockElement)document.exitPointerLock();
+ root.classList.add('on');show(FIRST);q('[data-a=close]').focus();
+ ready?play():load();
+}
+function close(){stop();root.classList.remove('on');document.activeElement.blur()}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root&&root.classList.contains('on'))close()});
+return{open,close};
+})();
+
 const controls=document.getElementById('akte-controls'),pageLabel=document.getElementById('akte-page'),prev=document.getElementById('prev-page'),next=document.getElementById('next-page'),openPdf=document.getElementById('open-pdf'),closeBook=document.getElementById('close-book');prev.onclick=()=>turnPage(-1);next.onclick=nextReadingAction;openPdf.onclick=()=>window.open(new URL('assets/akte/Ermittlungsakte_Archivstil_final.pdf',location.href).href,'_blank','noopener');closeBook.onclick=closeBookMode;
-const pos=new T.Vector3(0,1.6,4),keys={},ptr={},move={x:0,y:0},raycaster=new T.Raycaster(),pointer=new T.Vector2(),joy=document.getElementById('joystick');let yaw=0,pitch=0,bookMode=false,cameraTransition=null,savedView=null;addEventListener('keydown',e=>{if(!bookMode)keys[e.code]=1});addEventListener('keyup',e=>keys[e.code]=0);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function joyReset(){move.x=move.y=0;joy.classList.remove('joy-on');joy.querySelector('.joy-stick').style.transform='translate(0,0)'}function animateCamera(target,y,p,f,done){cameraTransition={from:pos.clone(),to:target.clone(),fromYaw:yaw,toYaw:y,fromPitch:pitch,toPitch:p,fromFov:camera.fov,toFov:f,duration:760,start:performance.now(),done}}function openBookMode(){if(bookMode||cameraTransition||!textures.length)return;joyReset();savedView={pos:pos.clone(),yaw,pitch,fov:camera.fov};readFocus=0;bookMode=true;table.visible=false;podium.visible=false;vitrine.visible=false;museumAsset.visible=false;openBookBed.visible=false;closedBook.visible=false;openBook.visible=true;const compact=innerWidth/innerHeight<.8;openBook.scale.setScalar(compact?1.9:2.8);animateCamera(new T.Vector3(0,compact?2.35:2.05,compact?-0.4:-0.6),0,0,compact?52:44)}function closeBookMode(){if(!bookMode||cameraTransition||!savedView)return;openBook.visible=false;if(museumAssetReady){museumAsset.visible=true;closedBook.visible=false;openBookBed.visible=false;table.visible=false;podium.visible=false;vitrine.visible=false}else{closedBook.visible=true;openBookBed.visible=true;table.visible=true;podium.visible=true;vitrine.visible=true}controls.classList.remove('on');animateCamera(savedView.pos,savedView.yaw,savedView.pitch,savedView.fov,()=>{bookMode=false})}function tryBookPick(e){if(bookMode||cameraTransition||Math.hypot(pos.x,pos.z+5.15)>4.2)return;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight*2-1);raycaster.setFromCamera(pointer,camera);if(raycaster.intersectObjects(museumBookPickables.length?museumBookPickables:bookPickables,true).length)openBookMode()}function isJoy(e){return (e.pointerType==='touch'||!e.pointerType)&&e.clientX<innerWidth*.5&&e.clientY>innerHeight*.5}canvas.addEventListener('pointerdown',e=>{if(bookMode)return;tryBookPick(e);try{canvas.setPointerCapture(e.pointerId)}catch(_){ }const m=isJoy(e);ptr[e.pointerId]={m,lx:e.clientX,ly:e.clientY,sx:e.clientX,sy:e.clientY};if(m){joy.style.left=e.clientX+'px';joy.style.top=e.clientY+'px';joy.classList.add('joy-on')}});canvas.addEventListener('pointermove',e=>{if(bookMode)return;const p=ptr[e.pointerId];if(!p)return;const dx=e.clientX-p.sx,dy=e.clientY-p.sy;if(p.m){move.x=clamp(dx/50,-1,1);move.y=clamp(dy/50,-1,1);joy.querySelector('.joy-stick').style.transform=`translate(${move.x*45}px,${move.y*45}px)`}else{yaw-=(e.clientX-p.lx)*.005;pitch=clamp(pitch-(e.clientY-p.ly)*.005,-.9,.9)}p.lx=e.clientX;p.ly=e.clientY});['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,e=>{if(ptr[e.pointerId]?.m)joyReset();delete ptr[e.pointerId]}));
-const intro=document.getElementById('intro'),info=document.getElementById('info');enterButton.onclick=()=>{if(loaded===11)intro.style.display='none'};function torusDistance(){return Math.hypot(pos.x,pos.z+5.15)}function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(cameraTransition){const q=Math.min((performance.now()-cameraTransition.start)/cameraTransition.duration,1),e=1-Math.pow(1-q,3);pos.lerpVectors(cameraTransition.from,cameraTransition.to,e);yaw=cameraTransition.fromYaw+(cameraTransition.toYaw-cameraTransition.fromYaw)*e;pitch=cameraTransition.fromPitch+(cameraTransition.toPitch-cameraTransition.fromPitch)*e;camera.fov=cameraTransition.fromFov+(cameraTransition.toFov-cameraTransition.fromFov)*e;camera.updateProjectionMatrix();if(q===1){const done=cameraTransition.done;cameraTransition=null;if(done)done()}}else if(!bookMode){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y,sd=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x,sp=4*dt,sn=Math.sin(yaw),cs=Math.cos(yaw);pos.x+=(-sn*f+cs*sd)*sp;pos.z+=(-cs*f-sn*sd)*sp;pos.x=clamp(pos.x,-12.2,12.2);pos.z=clamp(pos.z,-25.5,2.2)}camera.position.set(pos.x,bookMode||cameraTransition?pos.y:1.6,pos.z);camera.rotation.set(pitch,yaw,0,'YXZ');if(museumAssetReady&&!bookMode){const desired=Math.atan2(pos.x,pos.z+5.15);let delta=desired-museumBookPivot.rotation.y;delta=Math.atan2(Math.sin(delta),Math.cos(delta));museumBookPivot.rotation.y+=delta*.08}const near=torusDistance()<4.2;controls.classList.toggle('on',bookMode);info.classList.toggle('on',near&&!bookMode);if(bookMode){info.classList.remove('on')}else if(near){info.querySelector('h2').textContent='Geschlossenes Buch';info.querySelector('p').textContent='Gehe näher zum Tisch und klicke das Buch an, um den Lesemodus zu öffnen.'}renderer.render(scene,camera)}loop();
+const pos=new T.Vector3(0,1.6,4),keys={},ptr={},move={x:0,y:0},raycaster=new T.Raycaster(),pointer=new T.Vector2(),joy=document.getElementById('joystick');let yaw=0,pitch=0,bookMode=false,cameraTransition=null,savedView=null;addEventListener('keydown',e=>{if(!bookMode)keys[e.code]=1});addEventListener('keyup',e=>keys[e.code]=0);const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));function joyReset(){move.x=move.y=0;joy.classList.remove('joy-on');joy.querySelector('.joy-stick').style.transform='translate(0,0)'}function animateCamera(target,y,p,f,done){cameraTransition={from:pos.clone(),to:target.clone(),fromYaw:yaw,toYaw:y,fromPitch:pitch,toPitch:p,fromFov:camera.fov,toFov:f,duration:760,start:performance.now(),done}}function openBookMode(){if(bookMode||cameraTransition||!textures.length)return;joyReset();savedView={pos:pos.clone(),yaw,pitch,fov:camera.fov};readFocus=0;bookMode=true;table.visible=false;podium.visible=false;vitrine.visible=false;museumAsset.visible=false;openBookBed.visible=false;closedBook.visible=false;openBook.visible=true;const compact=innerWidth/innerHeight<.8;openBook.scale.setScalar(compact?1.9:2.8);animateCamera(new T.Vector3(0,compact?2.35:2.05,compact?-0.4:-0.6),0,0,compact?52:44)}function closeBookMode(){if(!bookMode||cameraTransition||!savedView)return;openBook.visible=false;if(museumAssetReady){museumAsset.visible=true;closedBook.visible=false;openBookBed.visible=false;table.visible=false;podium.visible=false;vitrine.visible=false}else{closedBook.visible=true;openBookBed.visible=true;table.visible=true;podium.visible=true;vitrine.visible=true}controls.classList.remove('on');animateCamera(savedView.pos,savedView.yaw,savedView.pitch,savedView.fov,()=>{bookMode=false})}function tryMapPick(e){if(bookMode||cameraTransition||!window.Weltkarte)return false;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight*2-1);raycaster.setFromCamera(pointer,camera);if(raycaster.intersectObjects(mapPickables,true).length){Weltkarte.open();return true}return false}function tryBookPick(e){if(bookMode||cameraTransition||Math.hypot(pos.x,pos.z+5.15)>4.2)return;pointer.x=e.clientX/innerWidth*2-1;pointer.y=-(e.clientY/innerHeight*2-1);raycaster.setFromCamera(pointer,camera);if(raycaster.intersectObjects(museumBookPickables.length?museumBookPickables:bookPickables,true).length)openBookMode()}function isJoy(e){return (e.pointerType==='touch'||!e.pointerType)&&e.clientX<innerWidth*.5&&e.clientY>innerHeight*.5}canvas.addEventListener('pointerdown',e=>{if(bookMode)return;if(tryMapPick(e))return;tryBookPick(e);try{canvas.setPointerCapture(e.pointerId)}catch(_){ }const m=isJoy(e);ptr[e.pointerId]={m,lx:e.clientX,ly:e.clientY,sx:e.clientX,sy:e.clientY};if(m){joy.style.left=e.clientX+'px';joy.style.top=e.clientY+'px';joy.classList.add('joy-on')}});canvas.addEventListener('pointermove',e=>{if(bookMode)return;const p=ptr[e.pointerId];if(!p)return;const dx=e.clientX-p.sx,dy=e.clientY-p.sy;if(p.m){move.x=clamp(dx/50,-1,1);move.y=clamp(dy/50,-1,1);joy.querySelector('.joy-stick').style.transform=`translate(${move.x*45}px,${move.y*45}px)`}else{yaw-=(e.clientX-p.lx)*.005;pitch=clamp(pitch-(e.clientY-p.ly)*.005,-.9,.9)}p.lx=e.clientX;p.ly=e.clientY});['pointerup','pointercancel','lostpointercapture'].forEach(n=>canvas.addEventListener(n,e=>{if(ptr[e.pointerId]?.m)joyReset();delete ptr[e.pointerId]}));
+const intro=document.getElementById('intro'),info=document.getElementById('info');enterButton.onclick=()=>{if(loaded===11)intro.style.display='none'};function torusDistance(){return Math.hypot(pos.x,pos.z+5.15)}function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;if(cameraTransition){const q=Math.min((performance.now()-cameraTransition.start)/cameraTransition.duration,1),e=1-Math.pow(1-q,3);pos.lerpVectors(cameraTransition.from,cameraTransition.to,e);yaw=cameraTransition.fromYaw+(cameraTransition.toYaw-cameraTransition.fromYaw)*e;pitch=cameraTransition.fromPitch+(cameraTransition.toPitch-cameraTransition.fromPitch)*e;camera.fov=cameraTransition.fromFov+(cameraTransition.toFov-cameraTransition.fromFov)*e;camera.updateProjectionMatrix();if(q===1){const done=cameraTransition.done;cameraTransition=null;if(done)done()}}else if(!bookMode){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)-move.y,sd=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0)+move.x,sp=4*dt,sn=Math.sin(yaw),cs=Math.cos(yaw);pos.x+=(-sn*f+cs*sd)*sp;pos.z+=(-cs*f-sn*sd)*sp;pos.x=clamp(pos.x,-12.2,12.2);pos.z=clamp(pos.z,-25.5,22.2)}camera.position.set(pos.x,bookMode||cameraTransition?pos.y:1.6,pos.z);camera.rotation.set(pitch,yaw,0,'YXZ');if(museumAssetReady&&!bookMode){const desired=Math.atan2(pos.x,pos.z+5.15);let delta=desired-museumBookPivot.rotation.y;delta=Math.atan2(Math.sin(delta),Math.cos(delta));museumBookPivot.rotation.y+=delta*.08}const near=torusDistance()<4.2;controls.classList.toggle('on',bookMode);info.classList.toggle('on',near&&!bookMode);if(bookMode){info.classList.remove('on')}else if(near){info.querySelector('h2').textContent='Geschlossenes Buch';info.querySelector('p').textContent='Gehe näher zum Tisch und klicke das Buch an, um den Lesemodus zu öffnen.'}renderer.render(scene,camera)}loop();
 </script></body></html>

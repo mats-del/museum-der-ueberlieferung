@@ -12,3 +12,7 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 ## Rechercheboard
 
 `assets/recherche-board.jpg` ist eine Kopie des vom Nutzer bereitgestellten Bildes `IMG_0695.JPG`. Es wird als wiederverwendbares Wandbild in gerahmten Recherchetafeln eingesetzt; der visuelle Zustand soll bewusst wie eine laufende, noch nicht abgeschlossene Quellenaufbereitung wirken.
+
+## Interaktive Weltkarte
+
+Die interaktive Weltkarte im hinteren Annex wurde aus dem vom Nutzer bereitgestellten `Pasted_content_03.txt` übernommen und in die bestehende Three.js-Anwendung eingebettet. Sie lädt D3, TopoJSON und World Atlas dynamisch, wenn die Kartenwand geöffnet wird.
